@@ -1,0 +1,7 @@
+=== run 2026-11-29 06:40:58 chunk 1 jobs: ['prod_or', 'prod_own', 'prod_bk']
+prod_or ok 29.1 s ('/tmp/gradio/c6276937324d0b5e7452fc65a4d11ab1e2974907311f089c6d2e2214ee22170f/image.webp', 4245)
+prod_or saved gen/out/prod_or/r_0.webp 10266
+prod_own ok 24.9 s ('/tmp/gradio/dc2e220cb156ce0f8c720c4d226f22082ada3fb48a5cba6541e540383481d04e/image.webp', 4246)
+prod_own saved gen/out/prod_own/r_0.webp 23928
+prod_bk ok 25.0 s ('/tmp/gradio/fad23e02c0dbf5de4b29a3c9c20c4e9aa998a3353ede7091cd3bc6daddf48313/image.webp', 4247)
+prod_bk saved gen/out/prod_bk/r_0.webp 40302
