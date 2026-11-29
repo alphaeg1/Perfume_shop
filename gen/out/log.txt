@@ -16,3 +16,6 @@ hero_krea_1 saved gen/out/hero_krea_1/r_0.webp 39174
 hero_qwen_1 ERROR AppError You have exceeded your ZeroGPU quota (120s requested vs. 154s left). Try again in 23:59:33. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
 hero_dev_1 ok 25.9 s ('/tmp/gradio/60137eeb9ba19bd8748845ea63f3f2c9f97fc8d9e1be4fbeb6a1f3f29dcacbcf/image.webp', 4242)
 hero_dev_1 saved gen/out/hero_dev_1/r_0.webp 23254
+=== run 2026-11-29 06:25:24 jobs: ['vid_shatter_1']
+vid_shatter_1 ok 34.9 s ('/tmp/gradio/83c272fe571c2d52cd6d9401a8824cc3c255d31e73c9a40ea03ad627b5a3da58/tmpkj24kmst.mp4', 31)
+vid_shatter_1 saved gen/out/vid_shatter_1/r_0.mp4 819756
