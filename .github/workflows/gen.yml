@@ -10,6 +10,10 @@ jobs:
   gen:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,9 +22,10 @@ jobs:
       - run: python gen/run.py
         env:
           PYTHONUNBUFFERED: '1'
+          CHUNK: ${{ matrix.chunk }}
       - name: commit
         if: always()
         run: |
           git config user.name "lampika-bot"; git config user.email "bot@users.noreply.github.com"
-          git add gen/out || true; git commit -m "gen results" || true
-          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 3; done
+          git add gen/out || true; git commit -m "gen results ${{ matrix.chunk }}" || true
+          for i in 1 2 3 4 5 6; do git pull --rebase -q && git push && break; sleep $((RANDOM % 7 + 2)); done

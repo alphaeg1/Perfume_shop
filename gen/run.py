@@ -5,8 +5,12 @@ os.makedirs('gen/out', exist_ok=True)
 log = open('gen/out/log.txt', 'a')
 def L(*a):
     s = ' '.join(str(x) for x in a); print(s); log.write(s + '\n'); log.flush()
-L('=== run', time.strftime('%Y-%m-%d %H:%M:%S'), 'jobs:', [j['id'] for j in jobs.get('jobs', [])])
-for j in jobs.get('jobs', []):
+CH = int(os.environ.get('CHUNK', '0')); per = jobs.get('per', 3)
+mine = jobs.get('jobs', [])[CH * per:(CH + 1) * per]
+if not mine: sys.exit(0)
+log = open(f'gen/out/log_{CH}.txt', 'a')
+L('=== run', time.strftime('%Y-%m-%d %H:%M:%S'), 'chunk', CH, 'jobs:', [j['id'] for j in mine])
+for j in mine:
     jid = j['id']; out = f"gen/out/{jid}"; os.makedirs(out, exist_ok=True)
     try:
         c = Client(j['space'], verbose=False)
