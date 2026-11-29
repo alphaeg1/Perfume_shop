@@ -1,7 +1,47 @@
-{"jobs": [
- {"id": "api_flux_dev", "space": "black-forest-labs/FLUX.1-dev", "kind": "api"},
- {"id": "api_flux_krea", "space": "black-forest-labs/FLUX.1-Krea-dev", "kind": "api"},
- {"id": "api_qwen_image", "space": "Qwen/Qwen-Image", "kind": "api"},
- {"id": "api_wan_fast", "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster", "kind": "api"},
- {"id": "api_wan_light", "space": "Saravutw/WAN2.2-I2V-LIGHTNING-Video-4-8step", "kind": "api"}
-], "n": 1}
+{
+ "jobs": [
+  {
+   "id": "hero_krea_1",
+   "space": "black-forest-labs/FLUX.1-Krea-dev",
+   "api": "/infer",
+   "args": {
+    "prompt": "Photorealistic luxury perfume commercial photograph, vertical composition. A single tall rectangular perfume bottle made of thick crystal-clear glass with polished bevelled edges, filled with glowing golden amber perfume. A heavy square cap of polished gold metal. The word \"LAMPIKA\" is printed in elegant thin black serif capital letters, centered on the front of the bottle. The bottle stands upright in the exact center of the frame against a pure black seamless background, dramatic warm golden rim light, crisp specular highlights on the glass edges, soft golden glow behind the bottle. Shot on a medium format camera, 100mm macro lens, ultra sharp, high-end fragrance advertising, minimal, generous black negative space around the bottle.",
+    "seed": 1201,
+    "randomize_seed": false,
+    "width": 768,
+    "height": 1344,
+    "guidance_scale": 4.5,
+    "num_inference_steps": 28
+   }
+  },
+  {
+   "id": "hero_qwen_1",
+   "space": "Qwen/Qwen-Image",
+   "api": "/infer",
+   "args": {
+    "prompt": "Photorealistic luxury perfume commercial photograph, vertical composition. A single tall rectangular perfume bottle made of thick crystal-clear glass with polished bevelled edges, filled with glowing golden amber perfume. A heavy square cap of polished gold metal. The word \"LAMPIKA\" is printed in elegant thin black serif capital letters, centered on the front of the bottle. The bottle stands upright in the exact center of the frame against a pure black seamless background, dramatic warm golden rim light, crisp specular highlights on the glass edges, soft golden glow behind the bottle. Shot on a medium format camera, 100mm macro lens, ultra sharp, high-end fragrance advertising, minimal, generous black negative space around the bottle.",
+    "seed": 77,
+    "randomize_seed": false,
+    "aspect_ratio": "9:16",
+    "guidance_scale": 4.0,
+    "num_inference_steps": 40,
+    "prompt_enhance": false
+   }
+  },
+  {
+   "id": "hero_dev_1",
+   "space": "black-forest-labs/FLUX.1-dev",
+   "api": "/infer",
+   "args": {
+    "prompt": "Photorealistic luxury perfume commercial photograph, vertical composition. A single tall rectangular perfume bottle made of thick crystal-clear glass with polished bevelled edges, filled with glowing golden amber perfume. A heavy square cap of polished gold metal. The word \"LAMPIKA\" is printed in elegant thin black serif capital letters, centered on the front of the bottle. The bottle stands upright in the exact center of the frame against a pure black seamless background, dramatic warm golden rim light, crisp specular highlights on the glass edges, soft golden glow behind the bottle. Shot on a medium format camera, 100mm macro lens, ultra sharp, high-end fragrance advertising, minimal, generous black negative space around the bottle.",
+    "seed": 4242,
+    "randomize_seed": false,
+    "width": 768,
+    "height": 1344,
+    "guidance_scale": 3.5,
+    "num_inference_steps": 28
+   }
+  }
+ ],
+ "n": 2
+}
