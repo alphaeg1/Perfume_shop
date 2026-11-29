@@ -33,7 +33,7 @@
   const icon = (n, s = 20) => svg(`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`);
   const bottle = (fill, color, w = 30) => {
     const top = 17 + (1 - Math.max(0, Math.min(1, fill))) * 26; const id = 'c' + Math.random().toString(36).slice(2, 7);
-    return svg(`<svg width="${w}" height="${w * 1.5}" viewBox="0 0 32 48" aria-hidden="true"><defs><clipPath id="${id}"><rect x="6.6" y="16.4" width="18.8" height="27.6" rx="4.2"/></clipPath></defs><path d="M11.2 1.2h9.6l1.3 8.6H9.9z" fill="${color}" opacity=".95"/><path d="M13.2 1.6h2.2l-.7 7.8h-2.4z" fill="#fff" opacity=".35"/><rect x="12" y="9.6" width="8" height="3.6" rx=".8" fill="${color}" opacity=".6"/><rect x="4.8" y="13.2" width="22.4" height="33" rx="6" fill="${color}" fill-opacity=".1" stroke="${color}" stroke-width="1.5"/><g clip-path="url(#${id})"><rect class="liq" x="0" y="${top}" width="32" height="40" fill="${color}" opacity=".8"/></g><rect x="8.6" y="18" width="2.2" height="20" rx="1.1" fill="#fff" opacity=".55"/><rect x="21.6" y="20" width="1.2" height="10" rx=".6" fill="#fff" opacity=".3"/></svg>`);
+    return svg(`<svg width="${w}" height="${w * 1.5}" viewBox="0 0 32 48" aria-hidden="true"><defs><clipPath id="${id}"><rect x="6.6" y="16.4" width="18.8" height="27.6" rx="4.2"/></clipPath></defs><path d="M11.2 1.2h9.6l1.3 8.6H9.9z" fill="${color}" opacity=".95"/><path d="M13.2 1.6h2.2l-.7 7.8h-2.4z" fill="#fff" opacity=".35"/><rect x="12" y="9.6" width="8" height="3.6" rx=".8" fill="${color}" opacity=".6"/><rect x="4.8" y="13.2" width="22.4" height="33" rx="6" fill="${color}" fill-opacity=".1" stroke="${color}" stroke-width="1.5"/><g clip-path="url(#${id})"><g class="sl"><rect class="liq" x="-8" y="${top}" width="48" height="44" fill="${color}" opacity=".8"/></g></g><rect x="8.6" y="18" width="2.2" height="20" rx="1.1" fill="#fff" opacity=".55"/><rect x="21.6" y="20" width="1.2" height="10" rx=".6" fill="#fff" opacity=".3"/></svg>`);
   };
   // generic piece for item boxes (burners, sprays, bakhoor): a domed jar
   const jar = (color, w = 30) => svg(`<svg width="${w}" height="${w * 1.5}" viewBox="0 0 32 48" aria-hidden="true"><path d="M16 3.5c1.4 0 2.2 1.6 1.4 3.2l-1.4 2.8-1.4-2.8c-.8-1.6 0-3.2 1.4-3.2z" fill="${color}"/><path d="M6.5 20c0-6 4.3-10.2 9.5-10.2S25.5 14 25.5 20z" fill="${color}" opacity=".9"/><rect x="5" y="19.6" width="22" height="3" rx="1.2" fill="${color}" opacity=".6"/><path d="M7.5 22.6h17l-1.6 15.6c-.2 1.8-1.7 3.2-3.5 3.2h-6.8c-1.8 0-3.3-1.4-3.5-3.2z" fill="${color}" fill-opacity=".14" stroke="${color}" stroke-width="1.5"/><rect x="9" y="41.4" width="14" height="3.4" rx="1.4" fill="${color}" opacity=".85"/><rect x="10.3" y="25" width="1.8" height="11" rx=".9" fill="#fff" opacity=".5"/></svg>`);
@@ -127,20 +127,26 @@
         h('button', { class: 'ib', 'aria-label': 'فاتح / غامق', onclick: (e) => { const d = document.documentElement; const n = d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; d.setAttribute('data-theme', n); try { localStorage.setItem('theme', n); } catch (er) {} e.currentTarget.replaceChildren(icon(n === 'dark' ? 'sun' : 'moon', 18)); } }, icon(document.documentElement.getAttribute('data-theme') === 'dark' ? 'sun' : 'moon', 18)),
         phone ? h('a', { class: 'ib', href: 'tel:' + phone, 'aria-label': 'اتصل بينا' }, icon('phone', 18)) : null,
         wa ? h('a', { class: 'ib', href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener', 'aria-label': 'واتساب' }, icon('wa', 18)) : null),
-      h('section', { class: 'hero' }, h('h1', null, s.name || 'المتجر'), s.nameEn ? h('div', { class: 'en' }, s.nameEn) : null, s.slogan ? h('p', null, s.slogan) : null),
+      window.LUX ? window.LUX.stage(s) : h('section', { class: 'hero' }, h('h1', null, s.name || 'المتجر'), s.nameEn ? h('div', { class: 'en' }, s.nameEn) : null, s.slogan ? h('p', null, s.slogan) : null),
+      window.LUX ? window.LUX.band() : null,
       s.open === false ? h('div', { class: 'closed' }, 'استقبال الطلبات واقف دلوقتي. تقدر تتفرج وتكلمنا على الأرقام اللي فوق.') : null,
-      h('div', { class: 'cats' }, list.map(([c, ct], i) => h('button', { class: 'ctile', style: { '--c': ct.color || '#F2C230' }, onclick: () => jump(c) },
+      h('div', { class: 'cats', id: 'lx-shop' }, list.map(([c, ct], i) => h('button', { class: 'ctile', style: { '--c': ct.color || '#F2C230' }, onclick: () => jump(c) },
         h('span', { class: 'cglyph' }, ct.mode === 'item' ? jar(ct.color || '#F2C230', 30) : bottle([0.78, 0.62, 0.9, 0.55][i % 4], ct.color || '#F2C230', 30)), h('span', { class: 'cn' }, ct.n), ct.en ? h('small', { dir: 'ltr' }, ct.en) : null))),
+      window.LUX ? window.LUX.wheel() : null,
       offerSection(),
       featured.length ? h('div', { class: 'sec' }, h('h2', null, 'مختارات')) : null,
       featured.length ? h('div', { class: 'feat' }, featured.map(([pid, p]) => card(pid, p))) : null,
       h('nav', { class: 'chips', 'aria-label': 'الأقسام' }, list.map(([c, ct]) => h('button', { class: 'chip', 'data-c': c, onclick: () => jump(c) }, ct.n))),
       list.map(([c, ct]) => {
         const items = byP(c) ? prods(c).filter(([pid]) => webSizes(c).some(([sz]) => hasPrice(c, sz, pid))).map(([pid, p]) => card(pid, p)) : webSizes(c).map(([sz, z]) => sizeCard(c, sz, z));
-        return h('section', { class: 'sec', id: 'c-' + c, style: { '--c': ct.color } }, h('h2', null, h('i'), ct.n), items.length ? h('div', { class: 'grid' }, items) : h('div', { class: 'empty' }, 'قريب'));
+        return h('section', { class: 'sec', id: 'c-' + c, 'data-en': ct.en || '', style: { '--c': ct.color } }, h('h2', null, h('i'), ct.n), items.length ? h('div', { class: 'grid' }, items) : h('div', { class: 'empty' }, 'قريب'));
       }),
+      window.LUX ? window.LUX.journey() : null,
+      window.LUX ? window.LUX.memory() : null,
+      window.LUX ? window.LUX.footWord(s) : null,
       footer(),
       cartBar());
+    if (window.LUX) window.LUX.mount(root);
     // highlight chip of visible section
     const chips = document.querySelectorAll('.chip');
     if ('IntersectionObserver' in window) {
@@ -158,7 +164,7 @@
     const seen = new Set(); const uniq = items.filter((x) => { const k = x.slice(0, 3).join('|'); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 12);
     if (!uniq.length) return null;
     const ends = os.map(([, o]) => o.to).filter(Boolean).sort()[0];
-    return h('section', { class: 'sec offers', id: 'c-offers' },
+    return h('section', { class: 'sec offers', id: 'c-offers', 'data-en': 'OFFERS', 'data-to': ends || '' },
       h('div', { class: 'off-head' }, h('div', null, h('span', { class: 'off-k' }, 'عروض'), h('h2', null, os[0][1].t || 'عروض لفترة محدودة')), ends ? h('div', { class: 'off-end' }, 'لحد ' + ends.slice(8, 10) + '/' + ends.slice(5, 7)) : null),
       h('div', { class: 'grid' }, uniq.map((x) => (x[0] === 'p' ? card(x[1], x[2]) : sizeCard(x[1], x[2], x[3])))));
   }
@@ -196,7 +202,7 @@
       if (oilIn && !oil) { oilIn.focus(); oilIn.classList.add('need'); toast('اكتب نوع الزيت اللي عايزه'); return; }
       const ex = st.cart.find((l) => !l.p && l.c === c && l.s === sz && (l.oil || '') === oil);
       if (ex) ex.q += q; else st.cart.push({ p: null, c, s: sz, q, pr: price(c, sz), n: ct.n, sn: z.n, ...(oil ? { oil } : {}) });
-      save('cart', st.cart); refreshBar(); sh.close(); toast('اتضاف للسلة');
+      save('cart', st.cart); refreshBar(); if (window.LUX) window.LUX.fly(imBox, color); sh.close(); toast('اتضاف للسلة');
     };
     draw();
   }
@@ -220,9 +226,9 @@
   function cartBar() {
     const n = st.cart.reduce((a, l) => a + l.q, 0);
     if (!n) return null;
-    return h('button', { class: 'cartbar', onclick: openCart }, h('span', null, h('span', { class: 'cnt num' }, n), 'السلة'), h('span', { class: 'num' }, money(st.cart.reduce((a, l) => a + l.q * l.pr, 0))));
+    return h('button', { class: 'cartbar', onclick: openCart }, h('span', { class: 'cb-l' }, window.LUX ? svg(window.LUX.cartBottle(n)) : null, h('span', { class: 'cnt num' }, n), 'السلة'), h('span', { class: 'num' }, money(st.cart.reduce((a, l) => a + l.q * l.pr, 0))));
   }
-  function refreshBar() { const old = $('.cartbar'); const nb = cartBar(); if (old) old.remove(); if (nb) $('#shop').appendChild(nb); }
+  function refreshBar() { const old = $('.cartbar'); const was = old ? +(old.querySelector('.cnt') || {}).textContent || 0 : 0; const nb = cartBar(); if (old) old.remove(); if (nb) { $('#shop').appendChild(nb); if (window.LUX && st.cart.reduce((a, l) => a + l.q, 0) > was) window.LUX.pulseCart(); } }
 
   // ---------------- sheets ----------------
   function sheet(content) {
@@ -266,7 +272,7 @@
       if (!sel) return;
       const ex = st.cart.find((l) => l.p === pid && l.s === sel && l.c === c);
       if (ex) ex.q += q; else st.cart.push({ p: pid, c, s: sel, q, pr: price(c, sel, pid), n: (cat(c) || {}).n + ' ' + p.n, sn: isItem(c) ? '' : size(c, sel).n });
-      save('cart', st.cart); refreshBar(); sh.close(); toast('اتضاف للسلة');
+      save('cart', st.cart); refreshBar(); if (window.LUX) window.LUX.fly(imBox, color); sh.close(); toast('اتضاف للسلة');
     };
     draw();
   }
@@ -367,7 +373,7 @@
   function demoData() {
     const sz = (a, b, c) => ({ s100: { n: '100 مللي', ml: 100, price: a, ord: 1 }, s50: { n: '50 مللي', ml: 50, price: b, ord: 2 }, s30: { n: '30 مللي', ml: 30, price: c, ord: 3 } });
     return {
-      catalog: { cats: { fr: { n: 'فرنساوي', en: 'French', color: '#F2C230', ord: 1, sizes: sz(500, 300, 200) }, gu: { n: 'خليجي', en: 'Gulf', color: '#E39B2D', ord: 2, sizes: sz(650, 380, 250) }, sh: { n: 'أزايز أشكال', en: 'Shaped bottles', color: '#F5F1E6', ord: 3, sizes: sz(600, 350, 230) }, or: { n: 'أوريجينال', en: 'Original', color: '#C9A961', ord: 4, mode: 'product', sizes: { s100: { n: '100 مللي', ml: 100, ord: 1 } } }, bk: { n: 'مباخر', en: 'Incense burners', color: '#D9A21E', ord: 5, mode: 'item', sizes: { u: { n: 'القطعة', ord: 1 } } } }, prods: { p1: { c: 'bk', n: 'مبخرة القبة', prices: { u: 550 }, ord: 1 }, p2: { c: 'bk', n: 'مبخرة الدلّة', prices: { u: 550 }, ord: 2 } }, offers: { o1: { t: 'عرض المباخر — وفّر 300 جنيه', c: 'bk', kind: 'amt', val: 300, on: true, web: true, to: '2099-12-31' }, o2: { t: 'خصم الخليجي', c: 'gu', s: 's50', kind: 'pct', val: 20, on: true, web: true } } },
+      catalog: { cats: { fr: { n: 'فرنساوي', en: 'French', color: '#F2C230', ord: 1, sizes: sz(500, 300, 200) }, gu: { n: 'خليجي', en: 'Gulf', color: '#E39B2D', ord: 2, sizes: sz(650, 380, 250) }, sh: { n: 'أزايز أشكال', en: 'Shaped bottles', color: '#F5F1E6', ord: 3, sizes: sz(600, 350, 230) }, or: { n: 'أوريجينال', en: 'Original', color: '#C9A961', ord: 4, mode: 'product', sizes: { s100: { n: '100 مللي', ml: 100, ord: 1 } } }, bk: { n: 'مباخر', en: 'Incense burners', color: '#D9A21E', ord: 5, mode: 'item', sizes: { u: { n: 'القطعة', ord: 1 } } } }, prods: { p1: { c: 'bk', n: 'مبخرة القبة', prices: { u: 550 }, ord: 1 }, p2: { c: 'bk', n: 'مبخرة الدلّة', prices: { u: 550 }, ord: 2 } }, offers: { o1: { t: 'عرض المباخر — وفّر 300 جنيه', c: 'bk', kind: 'amt', val: 300, on: true, web: true, to: new Date(Date.now() + 4 * 86400000).toISOString().slice(0, 10) }, o2: { t: 'خصم الخليجي', c: 'gu', s: 's50', kind: 'pct', val: 20, on: true, web: true } } },
       site: { name: 'اسم البراند', nameEn: 'BRAND', slogan: 'عرض تجريبي للموقع', phones: ['01000000000'], wa: '01000000000', addr: 'القاهرة', areas: { a1: { n: 'المعادي', fee: 40, ord: 1 }, a2: { n: 'مدينة نصر', fee: 45, ord: 2 } }, open: true },
       routing: { mode: 'manual' }, avail: {},
     };
