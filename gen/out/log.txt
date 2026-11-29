@@ -19,3 +19,8 @@ hero_dev_1 saved gen/out/hero_dev_1/r_0.webp 23254
 === run 2026-11-29 06:25:24 jobs: ['vid_shatter_1']
 vid_shatter_1 ok 34.9 s ('/tmp/gradio/83c272fe571c2d52cd6d9401a8824cc3c255d31e73c9a40ea03ad627b5a3da58/tmpkj24kmst.mp4', 31)
 vid_shatter_1 saved gen/out/vid_shatter_1/r_0.mp4 819756
+=== run 2026-11-29 06:27:19 jobs: ['vid_shatter_2', 'vid_shatter_3']
+vid_shatter_2 ok 38.0 s ('/tmp/gradio/1a816c359e105c5fb96318797806c0f13510522b02e19f8374eccbcfe2084c19/tmpyp3xys3v.mp4', 777)
+vid_shatter_2 saved gen/out/vid_shatter_2/r_0.mp4 812782
+vid_shatter_3 ok 33.8 s ('/tmp/gradio/b67d61f1f601c8a969033083e15172fa98bc1d5ea1377e50dc4190a03dc4d9a9/tmpkvrb6nk3.mp4', 2026)
+vid_shatter_3 saved gen/out/vid_shatter_3/r_0.mp4 878619
