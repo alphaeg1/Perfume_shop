@@ -1,21 +1,26 @@
-name: probe
+name: gen
 on:
   push:
-    branches: [gen-probe]
+    branches: [gen]
+    paths: ['gen/jobs.json']
 permissions:
   contents: write
+concurrency: { group: gen, cancel-in-progress: false }
 jobs:
-  probe:
+  gen:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: fetch test asset
-        run: |
-          mkdir -p out
-          curl -sL -o out/test.mp4 https://videos.pexels.com/video-files/854406/854406-sd_640_360_25fps.mp4
-          ls -la out
-          python3 -c "import sys; print(sys.version)"
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q gradio_client requests pillow
+      - run: python gen/run.py
+        env:
+          PYTHONUNBUFFERED: '1'
       - name: commit
+        if: always()
         run: |
           git config user.name "lampika-bot"; git config user.email "bot@users.noreply.github.com"
-          git add out; git commit -m "probe asset" || true; git push
+          git add gen/out || true; git commit -m "gen results" || true
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 3; done
