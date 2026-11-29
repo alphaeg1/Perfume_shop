@@ -1,21 +1,37 @@
 {
  "jobs": [
   {
-   "id": "vid_shatter_1",
+   "id": "vid_shatter_2",
    "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
    "api": "/generate_video",
    "args": {
     "input_image": "file:gen/key.webp",
-    "prompt": "Extreme slow motion high-speed footage. The luxury perfume bottle explodes and shatters: thick crystal glass shards burst outward in every direction, the polished gold cap flies upward, and the golden amber perfume oil erupts out in glossy liquid splashes, ribbons and droplets suspended in the air, catching warm golden light. Static locked-off camera, pure black background, photorealistic, cinematic product commercial, sharp detail.",
+    "prompt": "Extreme slow motion high-speed footage. The luxury perfume bottle explodes and shatters: thick crystal glass shards burst outward in every direction, the polished gold cap flies straight upward, and the golden amber perfume oil erupts out in glossy liquid splashes, ribbons and droplets suspended in the air, catching warm golden light. Static locked-off camera that does not move, pure black background, photorealistic, cinematic product commercial, sharp detail.",
     "steps": 6,
-    "negative_prompt": "camera movement, zoom, pan, text, watermark, blurry, low quality, distorted, cartoon, people, hands",
+    "negative_prompt": "camera movement, camera tilt, zoom, pan, text, watermark, blurry, low quality, distorted, cartoon, people, hands",
     "duration_seconds": 3.5,
     "guidance_scale": 1,
     "guidance_scale_2": 1,
-    "seed": 31,
+    "seed": 777,
+    "randomize_seed": false
+   }
+  },
+  {
+   "id": "vid_shatter_3",
+   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+   "api": "/generate_video",
+   "args": {
+    "input_image": "file:gen/key.webp",
+    "prompt": "Extreme slow motion high-speed footage. The luxury perfume bottle explodes and shatters: thick crystal glass shards burst outward in every direction, the polished gold cap flies straight upward, and the golden amber perfume oil erupts out in glossy liquid splashes, ribbons and droplets suspended in the air, catching warm golden light. Static locked-off camera that does not move, pure black background, photorealistic, cinematic product commercial, sharp detail.",
+    "steps": 6,
+    "negative_prompt": "camera movement, camera tilt, zoom, pan, text, watermark, blurry, low quality, distorted, cartoon, people, hands",
+    "duration_seconds": 3.5,
+    "guidance_scale": 1,
+    "guidance_scale_2": 1,
+    "seed": 2026,
     "randomize_seed": false
    }
   }
  ],
- "n": 3
+ "n": 4
 }
