@@ -10,3 +10,9 @@ Please make sure you specified the correct `repo_id` and `repo_type`.
 If you are trying to access a private or gated repo, make sure you are authenticated and your token has the required permissions.
 For more details, see https://huggingface.co/docs/huggingface_hub/authentication
 Invalid username or password.
+=== run 2026-11-29 06:23:42 jobs: ['hero_krea_1', 'hero_qwen_1', 'hero_dev_1']
+hero_krea_1 ok 26.2 s ('/tmp/gradio/86c991cba9e98bce5f14ac8cf43152e20060ae7ebac943697cae3e427d99dd24/image.webp', 1201)
+hero_krea_1 saved gen/out/hero_krea_1/r_0.webp 39174
+hero_qwen_1 ERROR AppError You have exceeded your ZeroGPU quota (120s requested vs. 154s left). Try again in 23:59:33. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+hero_dev_1 ok 25.9 s ('/tmp/gradio/60137eeb9ba19bd8748845ea63f3f2c9f97fc8d9e1be4fbeb6a1f3f29dcacbcf/image.webp', 4242)
+hero_dev_1 saved gen/out/hero_dev_1/r_0.webp 23254
