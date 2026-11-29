@@ -24,3 +24,11 @@ vid_shatter_2 ok 38.0 s ('/tmp/gradio/1a816c359e105c5fb96318797806c0f13510522b02
 vid_shatter_2 saved gen/out/vid_shatter_2/r_0.mp4 812782
 vid_shatter_3 ok 33.8 s ('/tmp/gradio/b67d61f1f601c8a969033083e15172fa98bc1d5ea1377e50dc4190a03dc4d9a9/tmpkvrb6nk3.mp4', 2026)
 vid_shatter_3 saved gen/out/vid_shatter_3/r_0.mp4 878619
+=== run 2026-11-29 06:38:37 jobs: ['prod_fr_s', 'prod_fr_m', 'prod_fr_l', 'prod_gu_l']
+prod_fr_s ok 18.6 s ('/tmp/gradio/8dbd3c71a5e6d2e34d42241aefe420caf51c60d9c871e39411343b7ba7202040/image.webp', 4242)
+prod_fr_s saved gen/out/prod_fr_s/r_0.webp 24172
+prod_fr_m ok 18.4 s ('/tmp/gradio/43c85d102fb3919e6d22b9020553869ac5ba949017a12c8996a36985b072c5f7/image.webp', 4243)
+prod_fr_m saved gen/out/prod_fr_m/r_0.webp 26988
+prod_fr_l ok 18.1 s ('/tmp/gradio/788ef3607484a4042fa27b99071bf949c11c55d6c66604e924ebad487d1be714/image.webp', 4244)
+prod_fr_l saved gen/out/prod_fr_l/r_0.webp 30208
+prod_gu_l ERROR AppError You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
