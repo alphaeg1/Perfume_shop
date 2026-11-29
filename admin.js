@@ -153,7 +153,7 @@
         h('div', { class: 'seg' }, [['day', 'يومي'], ['month', 'شهري'], ['year', 'سنوي']].map(([v, l]) => h('button', { class: M.mode === v ? 'on' : '', onclick: () => { M.mode = v; M.anchor = P.dayKey(); draw(); } }, l))),
         h('div', { class: 'dnav' }, h('button', { class: 'ib b', 'aria-label': 'اللي قبله', onclick: () => step(-1) }, '›'), h('b', null, label), h('button', { class: 'ib b', 'aria-label': 'اللي بعده', onclick: () => step(1) }, '‹')),
         P.select([['', 'كل الفروع']].concat(P.branches().map(([b, br]) => [b, br.n])), M.br, { class: 'inp', style: { marginBottom: '12px' }, onchange: (e) => { M.br = e.target.value; draw(); } }),
-        h('div', { class: 'kp' }, kpi('متوسط الفاتورة', money(r.avg)), kpi('طلبات الموقع', r.web, r.webRev ? P.fmt.money(r.webRev) : null), S.isOwner ? kpi('ربح بعد المصاريف', money(r.net)) : kpi('خصومات', money(r.disc)), kpi('المصاريف', money(r.exp), r.expN ? r.expN + ' مصروف' : null)),
+        h('div', { class: 'kp' }, kpi('متوسط الفاتورة', money(r.avg)), kpi('طلبات الموقع', r.web, r.webRev ? P.fmt.money(r.webRev) : null), S.isOwner ? kpi('ربح بعد المصاريف', money(r.net)) : kpi('خصومات', money(r.disc)), kpi('المصاريف', money(r.exp), r.expN ? r.expN + ' مصروف' : null), r.ex && r.ex.n ? kpi('زيادة الزيت', money(r.ex.amt), r.ex.n + ' ازازة · ' + P.fmt.n(r.ex.g) + ' جرام') : null),
         sec('اتباع إيه'),
         h('div', { class: 'card list' }, cats.length ? cats.map((g) => h('div', { class: 'cgrp' },
           h('div', { class: 'br' }, h('b', null, catDot(g.c), g.cat.n), money(g.x.rev)),

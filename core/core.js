@@ -78,6 +78,9 @@
     parse(k) { const [c, s, p] = String(k).split('|'); return { c, s, p: p || null }; },
     // one shared bottle count per branch for every box except the customer's own bottle, shaped bottles and originals
     POOL: 'pool',
+    // extra oil: the customer pays more for more grams in the same bottle (not for incense, originals, sealed items)
+    extras() { return Object.entries(S.get('catalog/extra') || {}).filter(([, x]) => x && P.num(x.pr) > 0 && P.num(x.g) > 0).sort((a, b) => P.num(a[1].pr) - P.num(b[1].pr)); },
+    extraOK(c) { const cat = C.cat(c); if (!cat) return false; if (cat.extra !== undefined) return cat.extra !== false; if (/أوريجينال|اوريجينال|أصلي|اصلي|original/i.test((cat.n || '') + ' ' + (cat.en || '')) || c === 'or') return false; return !cat.mode || cat.mode === 'size' || c === 'sh' || /أشكال|اشكال|shape/i.test((cat.n || '') + ' ' + (cat.en || '')); },
     pooled(c) { const cat = C.cat(c); if (!cat) return false; if (cat.pool !== undefined) return cat.pool !== false; return !['own', 'or', 'sh'].includes(c) && !/أوريجينال|اوريجينال|أصلي|اصلي|original|أشكال|اشكال|shape/i.test((cat.n || '') + ' ' + (cat.en || '')); },
     skey(k) { return k === 'pool' || C.pooled(C.parse(k).c) ? 'pool' : k; },
     inCat(k, c) { return k === 'pool' ? C.pooled(c) : C.parse(k).c === c; },
@@ -126,7 +129,8 @@
   P.EXP_SUGGEST = ['أكل وشرب', 'شاي وقهوة', 'مواصلات', 'نظافة', 'كهرباء', 'مياه', 'إنترنت', 'شحن', 'أكياس وتغليف', 'صيانة', 'سلفة', 'إيجار'];
   P.expNames = () => { const f = {}; P.eachDay((d, b, n) => { for (const e of Object.values(n.e || {})) if (e && e.r) f[e.r] = (f[e.r] || 0) + 1; }); return Object.keys(f).sort((a, b) => f[b] - f[a]).concat(P.EXP_SUGGEST.filter((x) => !f[x])).slice(0, 60); };
   P.sellerOf = (s) => (s && (s.spn || s.bn)) || '';
-  P.itemText = (it) => P.num(it.q) + '× ' + (it.n || '') + (it.oil ? ' (' + it.oil + ')' : '');
+  P.exText = (it) => (it && it.ex && P.num(it.ex.g) > 0 ? ' + زيادة ' + P.fmt.n(it.ex.g) + ' جرام' : '');
+  P.itemText = (it) => P.num(it.q) + '× ' + (it.n || '') + (it.oil ? ' (' + it.oil + ')' : '') + P.exText(it);
   // every purchase of a phone number: local copy first, then the shared cloud index (other branches)
   P.custSales = async function (phone) {
     const ph = P.normPh(phone); const map = {};
@@ -198,6 +202,7 @@
         const o = { k: C.key(it.c, it.s, it.p), c: it.c, s: it.s, p: it.p || null, n: it.n || C.label(C.key(it.c, it.s, it.p)), q: P.num(it.q), pr: P.num(it.pr) };
         const oil = String(it.oil || '').trim().slice(0, 60);
         if (oil) o.oil = oil;
+        if (it.ex && P.num(it.ex.g) > 0) o.ex = { g: P.num(it.ex.g), pr: P.num(it.ex.pr) };
         return o;
       });
       const sub = its.reduce((a, it) => a + it.q * it.pr, 0);
@@ -417,7 +422,7 @@
     summary(from, to, branches) {
       const r = {
         rev: 0, sub: 0, disc: 0, inv: 0, bottles: 0, voided: 0, voidedTot: 0, web: 0, webRev: 0, cost: 0,
-        pay: {}, byKey: {}, byCat: {}, byBranch: {}, byDay: {}, byMonth: {}, byUser: {}, byProd: {}, byHour: {}, sales: [], exp: 0, expN: 0, expBy: {},
+        pay: {}, byKey: {}, byCat: {}, byBranch: {}, byDay: {}, byMonth: {}, byUser: {}, byProd: {}, byHour: {}, sales: [], exp: 0, expN: 0, expBy: {}, ex: { n: 0, amt: 0, g: 0 },
       };
       eachDay((d, b, node) => {
         for (const e of Object.values(node.e || {})) {
@@ -447,6 +452,7 @@
             const ck = (r.byCat[it.c] = r.byCat[it.c] || { q: 0, rev: 0, sizes: {} }); ck.q += q; ck.rev += lr;
             const sk = (ck.sizes[it.s] = ck.sizes[it.s] || { q: 0, rev: 0 }); sk.q += q; sk.rev += lr;
             if (it.p) { const pk = (r.byProd[it.p] = r.byProd[it.p] || { q: 0, rev: 0, n: it.n }); pk.q += q; pk.rev += lr; }
+            if (it.ex && P.num(it.ex.g) > 0) { r.ex.n += q; r.ex.amt += q * P.num(it.ex.pr) * ratio; r.ex.g += q * P.num(it.ex.g); }
             r.cost += q * C.cost(it.c, it.s, it.p);
           }
         }
