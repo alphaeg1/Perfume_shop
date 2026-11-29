@@ -1,37 +1,61 @@
 {
  "jobs": [
   {
-   "id": "vid_shatter_2",
-   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-   "api": "/generate_video",
+   "id": "prod_fr_s",
+   "space": "black-forest-labs/FLUX.1-dev",
+   "api": "/infer",
    "args": {
-    "input_image": "file:gen/key.webp",
-    "prompt": "Extreme slow motion high-speed footage. The luxury perfume bottle explodes and shatters: thick crystal glass shards burst outward in every direction, the polished gold cap flies straight upward, and the golden amber perfume oil erupts out in glossy liquid splashes, ribbons and droplets suspended in the air, catching warm golden light. Static locked-off camera that does not move, pure black background, photorealistic, cinematic product commercial, sharp detail.",
-    "steps": 6,
-    "negative_prompt": "camera movement, camera tilt, zoom, pan, text, watermark, blurry, low quality, distorted, cartoon, people, hands",
-    "duration_seconds": 3.5,
-    "guidance_scale": 1,
-    "guidance_scale_2": 1,
-    "seed": 777,
-    "randomize_seed": false
+    "prompt": "A small 30ml rectangular perfume bottle of thick crystal-clear glass with polished bevelled edges, filled with glowing golden perfume oil, a short cylindrical polished gold cap, the word \"LAMPIKA\" printed in small elegant black serif capitals on the front, centered on a pure black seamless background, warm golden rim light, soft golden glow behind, crisp reflections, photorealistic luxury product photography, shot on medium format camera, 100mm macro, ultra sharp, the subject fills about two thirds of the frame height, black space around it",
+    "seed": 4242,
+    "randomize_seed": false,
+    "width": 832,
+    "height": 1040,
+    "guidance_scale": 3.5,
+    "num_inference_steps": 28
    }
   },
   {
-   "id": "vid_shatter_3",
-   "space": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
-   "api": "/generate_video",
+   "id": "prod_fr_m",
+   "space": "black-forest-labs/FLUX.1-dev",
+   "api": "/infer",
    "args": {
-    "input_image": "file:gen/key.webp",
-    "prompt": "Extreme slow motion high-speed footage. The luxury perfume bottle explodes and shatters: thick crystal glass shards burst outward in every direction, the polished gold cap flies straight upward, and the golden amber perfume oil erupts out in glossy liquid splashes, ribbons and droplets suspended in the air, catching warm golden light. Static locked-off camera that does not move, pure black background, photorealistic, cinematic product commercial, sharp detail.",
-    "steps": 6,
-    "negative_prompt": "camera movement, camera tilt, zoom, pan, text, watermark, blurry, low quality, distorted, cartoon, people, hands",
-    "duration_seconds": 3.5,
-    "guidance_scale": 1,
-    "guidance_scale_2": 1,
-    "seed": 2026,
-    "randomize_seed": false
+    "prompt": "A medium 50ml rectangular perfume bottle of thick crystal-clear glass with polished bevelled edges, filled with glowing golden perfume oil, a cylindrical polished gold cap, the word \"LAMPIKA\" printed in elegant black serif capitals on the front, centered on a pure black seamless background, warm golden rim light, soft golden glow behind, crisp reflections, photorealistic luxury product photography, shot on medium format camera, 100mm macro, ultra sharp, the subject fills about two thirds of the frame height, black space around it",
+    "seed": 4243,
+    "randomize_seed": false,
+    "width": 832,
+    "height": 1040,
+    "guidance_scale": 3.5,
+    "num_inference_steps": 28
+   }
+  },
+  {
+   "id": "prod_fr_l",
+   "space": "black-forest-labs/FLUX.1-dev",
+   "api": "/infer",
+   "args": {
+    "prompt": "A large tall 100ml rectangular perfume bottle of thick crystal-clear glass with polished bevelled edges, filled with glowing golden perfume oil, a tall cylindrical polished gold cap, the word \"LAMPIKA\" printed in elegant black serif capitals on the front, centered on a pure black seamless background, warm golden rim light, soft golden glow behind, crisp reflections, photorealistic luxury product photography, shot on medium format camera, 100mm macro, ultra sharp, the subject fills about two thirds of the frame height, black space around it",
+    "seed": 4244,
+    "randomize_seed": false,
+    "width": 832,
+    "height": 1040,
+    "guidance_scale": 3.5,
+    "num_inference_steps": 28
+   }
+  },
+  {
+   "id": "prod_gu_l",
+   "space": "black-forest-labs/FLUX.1-dev",
+   "api": "/infer",
+   "args": {
+    "prompt": "A large ornate Arabian oud perfume bottle of cut glass wrapped in intricate gold metal filigree, a tall gold dome cap with a crescent finial, filled with deep dark amber oud oil, no text, centered on a pure black seamless background, warm golden rim light, soft golden glow behind, crisp reflections, photorealistic luxury product photography, shot on medium format camera, 100mm macro, ultra sharp, the subject fills about two thirds of the frame height, black space around it",
+    "seed": 4245,
+    "randomize_seed": false,
+    "width": 832,
+    "height": 1040,
+    "guidance_scale": 3.5,
+    "num_inference_steps": 28
    }
   }
  ],
- "n": 4
+ "n": "p1"
 }
