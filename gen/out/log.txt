@@ -1,0 +1,12 @@
+=== run 2026-11-29 06:23:10 jobs: ['api_flux_dev', 'api_flux_krea', 'api_qwen_image', 'api_wan_fast', 'api_wan_light']
+api_flux_dev api ok 1115
+api_flux_krea api ok 1115
+api_qwen_image api ok 1198
+api_wan_fast api ok 1636
+api_wan_light ERROR RepositoryNotFoundError 401 Client Error. (Request ID: Root=1-6b0bc4cf-7c6e368f3c36eca22934adcc;e436181c-d0b3-438c-bb5e-fb740ed25644)
+
+Repository Not Found for url: https://huggingface.co/api/spaces/Saravutw/WAN2.2-I2V-LIGHTNING-Video-4-8step.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or gated repo, make sure you are authenticated and your token has the required permissions.
+For more details, see https://huggingface.co/docs/huggingface_hub/authentication
+Invalid username or password.
